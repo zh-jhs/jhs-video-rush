@@ -1,0 +1,117 @@
+import type { DailyChoiceVideoConfig } from "../videoConfig";
+import { baseDailyChoiceConfig, commonAssets } from "./defaults";
+
+const voiceover = {
+  model: "FunAudioLLM/CosyVoice2-0.5B",
+  voice: "FunAudioLLM/CosyVoice2-0.5B:alex",
+  responseFormat: "mp3",
+  sampleRate: 32000,
+  gain: 0,
+  speed: 1.25,
+  segments: [
+    {
+      key: "cardShowcase",
+      from: 0,
+      to: 205,
+      text: "集换社今日之选，黑喷金边UR。",
+      audio: "plasma-charizard/voiceover/card-showcase.mp3",
+    },
+    {
+      key: "cardIntro",
+      from: 205,
+      to: 730,
+      text: "看到077/070就要注意。这不是普通喷火龙，它来自2012日版BW7，Plasma Gale等离子团主题。",
+      audio: "plasma-charizard/voiceover/card-intro.mp3",
+    },
+    {
+      key: "quickShow",
+      from: 730,
+      to: 1300,
+      text: "同包还有洛奇亚EX、风露、阿克罗玛和龟箭UR。但喷火龙的角色光环最强，黑喷加金边记忆点很直接。",
+      audio: "plasma-charizard/voiceover/quick-show.mp3",
+    },
+    {
+      key: "priceIntro",
+      from: 1300,
+      to: 2065,
+      text: "老日版、黑喷、秘密编号，再叠加1st Edition。这张还是PSA 10。价格要看平台和成交时间，但它已经是高价追卡。",
+      audio: "plasma-charizard/voiceover/price-intro.mp3",
+    },
+    {
+      key: "appOutro",
+      from: 2065,
+      to: 2236,
+      text: "最后打开集换社，看更多每日之选。",
+      audio: "plasma-charizard/voiceover/app-outro.mp3",
+    },
+  ],
+} as const;
+
+export const charizardVideo = {
+  ...baseDailyChoiceConfig,
+  common: baseDailyChoiceConfig.common,
+  voiceover,
+  captions: [
+    { from: 205, to: 330, text: "看到077/070就要注意", variant: "normal" },
+    { from: 330, to: 470, text: "这不是普通喷火龙", variant: "normal" },
+    { from: 470, to: 610, text: "它来自2012日版BW7", variant: "normal" },
+    { from: 610, to: 730, text: "Plasma Gale等离子团主题", variant: "normal" },
+    { from: 730, to: 850, text: "同包还有洛奇亚EX", variant: "normal" },
+    { from: 850, to: 1015, text: "风露、阿克罗玛和龟箭UR", variant: "normal" },
+    { from: 1015, to: 1160, text: "但喷火龙的角色光环最强", variant: "normal" },
+    { from: 1160, to: 1300, text: "黑喷加金边记忆点很直接", variant: "normal" },
+    { from: 1300, to: 1450, text: "老日版、黑喷、秘密编号", variant: "normal" },
+    { from: 1450, to: 1605, text: "再叠加1st Edition", variant: "normal" },
+    { from: 1605, to: 1740, text: "这张还是PSA 10", variant: "normal" },
+    { from: 1740, to: 1905, text: "价格要看平台和成交时间", variant: "normal" },
+    { from: 1905, to: 2065, text: "但它已经是高价追卡", variant: "normal" },
+  ],
+  cardShowcase: {
+    from: 0,
+    duration: 205,
+    cardImage: "plasma-charizard/psa10-full.png",
+    backgroundImage: "plasma-charizard/artwork-closeup.png",
+    logoImage: commonAssets.logoImage,
+    headline: "黑喷金边UR",
+  },
+  cardIntroStoryboard: {
+    kind: "storyFrames",
+    from: 205,
+    duration: 525,
+    slides: [
+      "plasma-charizard/story-pack-set.png",
+      "plasma-charizard/story-chase-cards.png",
+      "plasma-charizard/story-why-hot.png",
+    ],
+  },
+  dailyChoiceQuickShow: {
+    from: 730,
+    duration: 570,
+    fanImages: [
+      "plasma-charizard/lugia-ex-sr.png",
+      "plasma-charizard/skyla-sr.png",
+      "plasma-charizard/colress-sr.png",
+      "plasma-charizard/blastoise-ur.png",
+    ],
+    packImage: "plasma-charizard/plasma-gale-pack.jpg",
+    featuredCardImage: "plasma-charizard/charizard-ur.png",
+    heroCardImage: "plasma-charizard/psa10-full.png",
+    title: "黑喷 + 金边UR",
+  },
+  priceIntro: {
+    from: 1300,
+    duration: 765,
+    chartDuration: 440,
+    cardImage: "plasma-charizard/psa10-full.png",
+    logoImage: commonAssets.logoImage,
+    gradeLogoImage: commonAssets.gradeLogoImage,
+    startLabel: "2012",
+    endLabel: "现在",
+    startPrice: "1st",
+    endPrice: "几千美元级",
+    stats: [
+      { label: "编号", value: "077/070" },
+      { label: "状态", value: "PSA10" },
+    ],
+  },
+} satisfies DailyChoiceVideoConfig;

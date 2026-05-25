@@ -1,0 +1,62 @@
+import type { DailyChoiceVideoConfig } from "../videoConfig";
+import { baseDailyChoiceConfig, commonAssets } from "./defaults";
+
+export const gengarVideo = {
+  ...baseDailyChoiceConfig,
+  captions: [
+    { from: 205, to: 330, text: "2001年 老任做了一个", variant: "normal" },
+    { from: 330, to: 470, text: "很有意思的尝试", variant: "normal" },
+    { from: 470, to: 610, text: "给当时卖得最火的GBA掌机", variant: "normal" },
+    { from: 610, to: 730, text: "推出了一个配件——e-Reader", variant: "normal" },
+    { from: 730, to: 850, text: "这个配件可以让掌机", variant: "normal" },
+    { from: 850, to: 1015, text: "读取带点阵条码的卡片", variant: "normal" },
+    { from: 1015, to: 1160, text: "旗下大受欢迎的宝可梦卡牌", variant: "normal" },
+    { from: 1160, to: 1300, text: "也参与了其中", variant: "normal" },
+    { from: 1300, to: 1450, text: "而这张e时代耿鬼", variant: "normal" },
+    { from: 1450, to: 1605, text: "它来自e-card时代第一弹", variant: "normal" },
+    { from: 1605, to: 1740, text: "卡片侧边采用特殊设计", variant: "normal" },
+    { from: 1740, to: 1905, text: "和GBA产生连接", variant: "normal" },
+    { from: 1905, to: 2065, text: "当年的纸卡真的可以互动", variant: "normal" },
+  ],
+  cardShowcase: {
+    from: 0,
+    duration: 205,
+    cardImage: "graded-card.png",
+    backgroundImage: "raw-card.png",
+    logoImage: commonAssets.logoImage,
+    headline: "E时代耿鬼",
+  },
+  cardIntroStoryboard: {
+    kind: "commercial",
+    from: 205,
+    duration: 525,
+    commercialVideo: "ereader-commercial.mp4",
+    readerAdImage: "ereader-ad.png",
+    readerBoxImage: "ereader-box.jpg",
+  },
+  dailyChoiceQuickShow: {
+    from: 730,
+    duration: 570,
+    fanImages: ["pack-1.png", "pack-2.png", "pack-3.png", "pack-4.png"],
+    packImage: "pack-2.png",
+    featuredCardImage: "raw-card.png",
+    heroCardImage: "graded-card.png",
+    title: "E时代耿鬼",
+  },
+  priceIntro: {
+    from: 1300,
+    duration: 765,
+    chartDuration: 440,
+    cardImage: "raw-card.png",
+    logoImage: commonAssets.logoImage,
+    gradeLogoImage: commonAssets.gradeLogoImage,
+    startLabel: "3か月前",
+    endLabel: "现在",
+    startPrice: "4,500",
+    endPrice: "52,000",
+    stats: [
+      { label: "POP", value: "672" },
+      { label: "裸卡", value: "5000" },
+    ],
+  },
+} satisfies DailyChoiceVideoConfig;

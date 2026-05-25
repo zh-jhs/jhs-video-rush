@@ -1,0 +1,45 @@
+{
+  "model": "FunAudioLLM/CosyVoice2-0.5B",
+  "voice": "FunAudioLLM/CosyVoice2-0.5B:alex",
+  "responseFormat": "mp3",
+  "sampleRate": 32000,
+  "gain": 0,
+  "speed": 1.25,
+  "segments": [
+    {
+      "key": "cardShowcase",
+      "from": 0,
+      "to": 205,
+      "text": "集换社今日之选，黑喷金边UR。",
+      "audio": "plasma-charizard/voiceover/card-showcase.mp3"
+    },
+    {
+      "key": "cardIntro",
+      "from": 205,
+      "to": 730,
+      "text": "看到077/070就要注意。这不是普通喷火龙，它来自2012日版BW7，Plasma Gale等离子团主题。",
+      "audio": "plasma-charizard/voiceover/card-intro.mp3"
+    },
+    {
+      "key": "quickShow",
+      "from": 730,
+      "to": 1300,
+      "text": "同包还有洛奇亚EX、风露、阿克罗玛和龟箭UR。但喷火龙的角色光环最强，黑喷加金边记忆点很直接。",
+      "audio": "plasma-charizard/voiceover/quick-show.mp3"
+    },
+    {
+      "key": "priceIntro",
+      "from": 1300,
+      "to": 2065,
+      "text": "老日版、黑喷、秘密编号，再叠加1st Edition。这张还是PSA 10。价格要看平台和成交时间，但它已经是高价追卡。",
+      "audio": "plasma-charizard/voiceover/price-intro.mp3"
+    },
+    {
+      "key": "appOutro",
+      "from": 2065,
+      "to": 2236,
+      "text": "最后打开集换社，看更多每日之选。",
+      "audio": "plasma-charizard/voiceover/app-outro.mp3"
+    }
+  ]
+}
